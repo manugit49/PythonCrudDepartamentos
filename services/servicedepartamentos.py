@@ -1,4 +1,5 @@
 import oracledb
+from models.departamento import Departamento
 
 class ServiceDepartamentos:
     def __init__(self):
@@ -31,4 +32,35 @@ class ServiceDepartamentos:
         self.connection.commit()
         cursor.close()
         return registros
+
+    def buscarDepartamento(self, iddepartamento):
+        sql = "select * from DEPT where dept_no = :id"
+        cursor = self.connection.cursor()
+        cursor.execute(sql, (iddepartamento,))
+        #leemos la primera y unica fila
+        row = cursor.fetchone()
+        #debemos transformar nuestro row a model
+        model = Departamento()
+        model.id = row[0]
+        model.nombre = row[1]
+        model.localidad = row[2]
+        cursor.close()
+        return model
+
+    def obtenerDepartamentos(self):
+        sql = "select * from DEPT"
+        cursor = self.connection.cursor()
+        cursor.execute(sql)
+        lista = []
+        for row in cursor:
+            model = Departamento()
+            model.id = row[0]
+            model.nombre = row[1]
+            model.localidad = row[2]
+            lista.append(model)
+        cursor.close()
+        return lista
+
+
+
 
