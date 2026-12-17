@@ -24,7 +24,7 @@ class ServiceEmpleados:
         return lista
 
     def buscarEmpleado(self, id):
-        sql = "select * from emp where dept_no = :id"
+        sql = "select * from EMP where dept_no = :id"
         cursor = self.connection.cursor()
         cursor.execute(sql, (id,))
         row = cursor.fetchone()
@@ -55,7 +55,7 @@ class ServiceEmpleados:
         return lista
 
     def updateIncrementoSalarioOficio(self, oficio, incremento):
-        sql = "update emp set salario = salario + :inc where oficio = :ofi"
+        sql = "update EMP set salario = salario + :inc where upper(oficio) = upper(:ofi)"
         cursor = self.connection.cursor()
         cursor.execute(sql, (incremento, oficio))
         registros = cursor.rowcount
@@ -64,9 +64,9 @@ class ServiceEmpleados:
         return registros
 
     def getEmpleadosPorOficio(self, oficio):
-        sql = "select * from emp where oficio = :ofi"
+        sql = "select * from EMP where upper(oficio) = upper(:ofi)"
         cursor = self.connection.cursor()
-        cursor.execute(sql, (oficio,))
+        cursor.execute(sql, (oficio, ))
         lista = []
         for row in cursor:
             emp = Empleado()

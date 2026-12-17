@@ -1,4 +1,5 @@
 from services.serviceempleados import ServiceEmpleados
+from utils.drawempleados import dibujarEmpleados
 print("Programa empleados Oracle")
 service = ServiceEmpleados()
 print("1.- Todos los empleados")
@@ -11,8 +12,7 @@ opcion = int(input())
 if (opcion == 1):
     #Llamamos a la funcion que recoge todos los empleados
     lista = service.getEmpleados()
-    for emp in lista:
-        print(f"{emp.idempleado} - {emp.apellido} - {emp.oficio} - {emp.salario} - {emp.departamento}")
+    dibujarEmpleados(lista)
 elif (opcion == 2):
     id = int(input("Introduzca el id del empleado a buscar: "))
     #Llamamos a la funcion que recoge todo un empleado pasandole su id
@@ -21,9 +21,8 @@ elif (opcion == 2):
 elif (opcion == 3):
     iddept = int(input("Introduzca el id del departamento: "))
     #Llamamos a la funcion que recoge todos los empleados pasandole su numero de departamento
-    lista_emp_dept = service.getEmpleadosDepartamento(iddept)
-    for emp in lista_emp_dept:
-        print(f"{emp.idempleado} - {emp.apellido} - {emp.oficio} - {emp.salario} - {emp.departamento}")
+    lista = service.getEmpleadosDepartamento(iddept)
+    dibujarEmpleados(lista)
 elif (opcion == 4):
     oficio = input("Introduzca el oficio: ")
     incremento = int(input("Ingrese el incremento: "))
@@ -33,7 +32,6 @@ elif (opcion == 4):
 elif (opcion == 5):
     oficio = input("Introduzca el oficio: ")
     #Llamamos a la funcion que recoge todos los empleados pasandole su oficio
-    lista_emp_ofi = service.getEmpleadosPorOficio(oficio)
-    for emp in lista_emp_ofi:
-        print(f"{emp.idempleado} - {emp.apellido} - {emp.oficio} - {emp.salario} - {emp.departamento}")
+    lista = service.getEmpleadosPorOficio(oficio)
+    dibujarEmpleados(lista)
 print("Fin de programa")
