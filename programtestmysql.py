@@ -1,7 +1,9 @@
 import pymysql
-
-#Creamos una nueva conexión
+#import oracledb
+#Creamos una nueva conexión (a mysql)
 connection = pymysql.connect(host='localhost',port=3307,user='root',password='mysql',database='hospital')
+#a oracle
+#connection = pymysql.connect(user='system',password='oracle',dsn='localhost/xe')
 print("Conectado a Mysql")
 sql = "insert into DEPT values (11, 'ONCE', 'ONCE')"
 cursor = connection.cursor()
